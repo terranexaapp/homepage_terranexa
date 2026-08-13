@@ -117,6 +117,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero h1 em { color: var(--green); font-style: normal; }
 .hero-description { max-width: 670px; margin: 30px 0 0; color: #d7e0d8; font-size: 19px; line-height: 1.65; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 38px; }
+.hero-download { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 30px; }
+.hero-download a.play-badge img { width: 172px; }
+.hero-download > span { color: #cbd8cc; font-size: 13px; font-weight: 600; }
 .hero-insights { position: relative; min-height: 480px; }
 .insight-card { position: absolute; width: 270px; border: 1px solid rgba(255, 255, 255, 0.13); border-radius: 20px; background: rgba(6, 20, 11, 0.85); backdrop-filter: blur(18px); box-shadow: var(--shadow); padding: 24px; }
 .insight-card-health { top: 45px; right: 0; }
@@ -222,7 +225,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); background: #050e08; padding: 70px 0 26px; }
-.footer-grid { display: grid; grid-template-columns: 1fr 180px 210px 264px; gap: 52px; }
+.footer-grid { display: grid; grid-template-columns: 1fr 190px 225px 210px; gap: 56px; }
 .footer-brand img { width: 280px; }
 .footer-brand p { max-width: 420px; margin: 22px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
 .footer-grid > div:not(.footer-brand) { display: grid; align-content: start; gap: 13px; }
@@ -232,22 +235,15 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .footer-app p { margin: 3px 0 0; color: #77877b; font-size: 12px; line-height: 1.6; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); margin-top: 58px; padding-top: 24px; color: #77877b; font-size: 11px; }
 
-/* Badge de download da Play Store */
+/* Badge oficial da Play Store. A margem reserva a área livre mínima exigida
+   pelas diretrizes de marca do Google (um quarto da altura do badge). */
 a.play-badge {
-  display: inline-flex; align-items: center; gap: 15px; justify-self: start;
-  border: 1px solid rgba(116, 202, 69, 0.4); border-radius: 15px;
-  background: linear-gradient(145deg, #16401a 0%, #0d2b10 58%, #0a230d 100%);
-  padding: 11px 20px 11px 12px; color: var(--text); font-size: inherit;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
-  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+  display: inline-block; justify-self: start; line-height: 0;
+  margin: 4px 18px 4px 0; border-radius: 9px;
+  transition: transform .2s ease, filter .2s ease;
 }
-a.play-badge:hover { border-color: rgba(116, 202, 69, 0.78); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.46); transform: translateY(-2px); }
-.play-badge-icon { width: 46px; height: 46px; flex: 0 0 auto; border-radius: 50%; }
-.play-badge-rule { width: 1px; align-self: stretch; margin: 3px 0; background: rgba(116, 202, 69, 0.32); }
-.play-badge-copy { display: grid; gap: 3px; white-space: nowrap; }
-.play-badge-kicker { color: var(--green); font-size: 12px; font-weight: 700; line-height: 1; }
-.play-badge-store { display: flex; align-items: center; gap: 8px; color: #fff; font-size: 18px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.15; }
-.play-badge-store svg { width: 16px; height: 18px; flex: 0 0 auto; }
+a.play-badge:hover { transform: translateY(-2px); filter: brightness(1.12); }
+a.play-badge img { width: 182px; height: auto; max-width: 100%; }
 
 /* Demo dialog */
 /* Demo dialog — modern split panel */

@@ -1,28 +1,33 @@
 /* TerraNexa homepage — section components. Faithful recreation of the
    production marketing page, factored into composable sections. */
 import React from "react";
-import { Chevron, ChevronLeft, ChevronRight, ChevronDown, Play, Check, Integration, Trend, Leaf, Rain, Farm, Order, Soil, Layers, Download, GooglePlay } from "./icons.jsx";
+import { Chevron, ChevronLeft, ChevronRight, ChevronDown, Play, Check, Integration, Trend, Leaf, Rain, Farm, Order, Soil, Layers, Download } from "./icons.jsx";
 
 const LOGO = "/assets/terranexa-logo-footer.svg";
-const APP_ICON = "/assets/terranexa-icon.svg";
+const PLAY_BADGE = "/assets/badge-google-play.svg";
 
 /* Ficha do app Android na Play Store (pacote br.com.terranexa.app). */
-const PLAY_URL = "https://play.google.com/store/apps/details?id=br.com.terranexa.app";
+const PLAY_ID = "br.com.terranexa.app";
+const PLAY_URL = `https://play.google.com/store/apps/details?id=${PLAY_ID}`;
+
+/* Atribuição de instalação: o parâmetro `referrer` chega ao Play Console e
+   permite separar, no relatório de aquisição, quantas instalações vieram de
+   cada ponto de entrada da homepage. Não confundir com o `pcampaignid` que a
+   loja cola nos links do botão "compartilhar" — esse é de outro contexto. */
+function playUrl(medium) {
+  const referrer = `utm_source=site&utm_medium=${medium}&utm_campaign=homepage`;
+  return `${PLAY_URL}&referrer=${encodeURIComponent(referrer)}`;
+}
 
 /* ---------------- Badge de download (Google Play) ----------------
-   Composto em HTML/CSS em vez de imagem: fica nítido em qualquer
-   densidade de tela, o texto é lido por leitor de tela e pesa ~1 KB.
-   Para trocar pelo badge oficial do Google, basta substituir o miolo
-   por um <img> — o <a> e o href continuam iguais. */
-function PlayBadge({ onClick }) {
+   Badge oficial do Google em pt-BR, usado sem modificação como exigem as
+   diretrizes de marca da Play Store: não recolorir, não redesenhar, não
+   inserir elementos e respeitar a área livre em volta (definida no CSS
+   por `.play-badge`, um quarto da altura do badge). */
+function PlayBadge({ medium, width = 182 }) {
   return (
-    <a className="play-badge" href={PLAY_URL} target="_blank" rel="noopener noreferrer" onClick={onClick} aria-label="Baixar o app TerraNexa no Google Play">
-      <img className="play-badge-icon" src={APP_ICON} alt="" aria-hidden="true" width="46" height="46" loading="lazy" decoding="async" />
-      <span className="play-badge-rule" aria-hidden="true"></span>
-      <span className="play-badge-copy">
-        <span className="play-badge-kicker">Disponível no</span>
-        <span className="play-badge-store"><GooglePlay />Google Play</span>
-      </span>
+    <a className="play-badge" href={playUrl(medium)} target="_blank" rel="noopener noreferrer">
+      <img src={PLAY_BADGE} alt="Disponível no Google Play" width={width} height={Math.round((width * 60) / 155)} loading="lazy" decoding="async" />
     </a>
   );
 }
@@ -67,7 +72,7 @@ function Header({ scrolled, menuOpen, setMenuOpen, openGroup, setOpenGroup, onPl
           ]} />
           <a href={base + "#plataforma"}>Plataforma</a>
           <a href={base + "#contato"}>Contato</a>
-          <a className="nav-download" href={PLAY_URL} target="_blank" rel="noopener noreferrer" onClick={closeMenus}><Download /> Baixar o app</a>
+          <a className="nav-download" href={playUrl("menu")} target="_blank" rel="noopener noreferrer" onClick={closeMenus}><Download /> Baixar o app</a>
           <a className="nav-entrar-mobile" href="https://www.terranexa.com.br/login" target="_blank" rel="noopener noreferrer" onClick={closeMenus}>Entrar</a>
           <button type="button" className="nav-planos-mobile" onClick={onPlanos}>Conhecer nossos planos</button>
         </nav>
@@ -93,6 +98,10 @@ function Hero({ onPlanos }) {
           <div className="hero-actions">
             <button className="button button-primary" onClick={onPlanos}>Começar agora</button>
             <a className="button button-glass" href="#produto"><Play /> Ver a plataforma</a>
+          </div>
+          <div className="hero-download">
+            <PlayBadge medium="hero" width={172} />
+            <span>Já disponível para Android</span>
           </div>
         </div>
       </div>
@@ -297,7 +306,7 @@ function Footer({ onPlanos, base = "" }) {
         </div>
         <div className="footer-app">
           <strong>Baixe o app</strong>
-          <PlayBadge />
+          <PlayBadge medium="rodape" />
           <p>Android, gratuito para começar. Funciona offline no campo e sincroniza ao reconectar.</p>
         </div>
       </div>
