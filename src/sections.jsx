@@ -1,9 +1,31 @@
 /* TerraNexa homepage — section components. Faithful recreation of the
    production marketing page, factored into composable sections. */
 import React from "react";
-import { Chevron, ChevronLeft, ChevronRight, ChevronDown, Play, Check, Integration, Trend, Leaf, Rain, Farm, Order, Soil, Layers } from "./icons.jsx";
+import { Chevron, ChevronLeft, ChevronRight, ChevronDown, Play, Check, Integration, Trend, Leaf, Rain, Farm, Order, Soil, Layers, Download, GooglePlay } from "./icons.jsx";
 
 const LOGO = "/assets/terranexa-logo-footer.svg";
+const APP_ICON = "/assets/terranexa-icon.svg";
+
+/* Ficha do app Android na Play Store (pacote br.com.terranexa.app). */
+const PLAY_URL = "https://play.google.com/store/apps/details?id=br.com.terranexa.app";
+
+/* ---------------- Badge de download (Google Play) ----------------
+   Composto em HTML/CSS em vez de imagem: fica nítido em qualquer
+   densidade de tela, o texto é lido por leitor de tela e pesa ~1 KB.
+   Para trocar pelo badge oficial do Google, basta substituir o miolo
+   por um <img> — o <a> e o href continuam iguais. */
+function PlayBadge({ onClick }) {
+  return (
+    <a className="play-badge" href={PLAY_URL} target="_blank" rel="noopener noreferrer" onClick={onClick} aria-label="Baixar o app TerraNexa no Google Play">
+      <img className="play-badge-icon" src={APP_ICON} alt="" aria-hidden="true" width="46" height="46" loading="lazy" decoding="async" />
+      <span className="play-badge-rule" aria-hidden="true"></span>
+      <span className="play-badge-copy">
+        <span className="play-badge-kicker">Disponível no</span>
+        <span className="play-badge-store"><GooglePlay />Google Play</span>
+      </span>
+    </a>
+  );
+}
 
 /* ---------------- Header ---------------- */
 function Header({ scrolled, menuOpen, setMenuOpen, openGroup, setOpenGroup, onPlanos, base = "" }) {
@@ -45,6 +67,7 @@ function Header({ scrolled, menuOpen, setMenuOpen, openGroup, setOpenGroup, onPl
           ]} />
           <a href={base + "#plataforma"}>Plataforma</a>
           <a href={base + "#contato"}>Contato</a>
+          <a className="nav-download" href={PLAY_URL} target="_blank" rel="noopener noreferrer" onClick={closeMenus}><Download /> Baixar o app</a>
           <a className="nav-entrar-mobile" href="https://www.terranexa.com.br/login" target="_blank" rel="noopener noreferrer" onClick={closeMenus}>Entrar</a>
           <button type="button" className="nav-planos-mobile" onClick={onPlanos}>Conhecer nossos planos</button>
         </nav>
@@ -272,6 +295,11 @@ function Footer({ onPlanos, base = "" }) {
           <a href="/assinar" onClick={(e) => { e.preventDefault(); onPlanos(); }}>Conhecer nossos planos</a>
           <a href="https://www.terranexa.com.br/login" target="_blank" rel="noopener noreferrer">Acessar plataforma</a>
         </div>
+        <div className="footer-app">
+          <strong>Baixe o app</strong>
+          <PlayBadge />
+          <p>Android, gratuito para começar. Funciona offline no campo e sincroniza ao reconectar.</p>
+        </div>
       </div>
       <div className="container footer-bottom">
         <span>© 2026 TerraNexa. Todos os direitos reservados.</span>
@@ -287,4 +315,4 @@ function Footer({ onPlanos, base = "" }) {
   );
 }
 
-export { Header, Hero, ProofStrip, Platform, Modules, Product, Results, DemoCTA, Footer };
+export { Header, Hero, ProofStrip, Platform, Modules, Product, Results, DemoCTA, Footer, PlayBadge, PLAY_URL };

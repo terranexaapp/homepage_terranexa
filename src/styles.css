@@ -62,6 +62,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .main-navigation { display: flex; align-items: center; justify-content: center; gap: 34px; font-size: 14px; font-weight: 650; }
 .main-navigation > a, .nav-group > button { border: 0; background: transparent; color: #dce6dd; cursor: pointer; padding: 30px 0; transition: color .2s ease; }
 .main-navigation > a:hover, .nav-group > button:hover { color: var(--green); }
+.main-navigation > a.nav-download { display: inline-flex; align-items: center; gap: 7px; color: var(--green); white-space: nowrap; }
+.main-navigation > a.nav-download:hover { color: var(--gold-light); }
+.nav-download svg { width: 16px; height: 16px; flex: 0 0 auto; }
 .nav-planos-mobile { display: none; }
 .nav-entrar-mobile { display: none; }
 .nav-group { position: relative; }
@@ -219,14 +222,32 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); background: #050e08; padding: 70px 0 26px; }
-.footer-grid { display: grid; grid-template-columns: 1fr 220px 260px; gap: 70px; }
+.footer-grid { display: grid; grid-template-columns: 1fr 180px 210px 264px; gap: 52px; }
 .footer-brand img { width: 280px; }
 .footer-brand p { max-width: 420px; margin: 22px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
 .footer-grid > div:not(.footer-brand) { display: grid; align-content: start; gap: 13px; }
 .footer-grid strong { margin-bottom: 8px; font-family: var(--serif); font-size: 18px; }
 .footer-grid a { color: var(--muted); font-size: 13px; transition: color .2s ease; }
 .footer-grid a:hover { color: var(--green); }
+.footer-app p { margin: 3px 0 0; color: #77877b; font-size: 12px; line-height: 1.6; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); margin-top: 58px; padding-top: 24px; color: #77877b; font-size: 11px; }
+
+/* Badge de download da Play Store */
+a.play-badge {
+  display: inline-flex; align-items: center; gap: 15px; justify-self: start;
+  border: 1px solid rgba(116, 202, 69, 0.4); border-radius: 15px;
+  background: linear-gradient(145deg, #16401a 0%, #0d2b10 58%, #0a230d 100%);
+  padding: 11px 20px 11px 12px; color: var(--text); font-size: inherit;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+a.play-badge:hover { border-color: rgba(116, 202, 69, 0.78); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.46); transform: translateY(-2px); }
+.play-badge-icon { width: 46px; height: 46px; flex: 0 0 auto; border-radius: 50%; }
+.play-badge-rule { width: 1px; align-self: stretch; margin: 3px 0; background: rgba(116, 202, 69, 0.32); }
+.play-badge-copy { display: grid; gap: 3px; white-space: nowrap; }
+.play-badge-kicker { color: var(--green); font-size: 12px; font-weight: 700; line-height: 1; }
+.play-badge-store { display: flex; align-items: center; gap: 8px; color: #fff; font-size: 18px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.15; }
+.play-badge-store svg { width: 16px; height: 18px; flex: 0 0 auto; }
 
 /* Demo dialog */
 /* Demo dialog — modern split panel */
@@ -287,8 +308,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @keyframes float { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 8px); } }
 
 @media (max-width: 1100px) {
-  .header-inner { grid-template-columns: 200px 1fr auto; }
-  .main-navigation { gap: 20px; }
+  .header-inner { grid-template-columns: 172px 1fr auto; }
+  .main-navigation { gap: 16px; }
+  .nav-download svg { display: none; }
   .header-actions .button-ghost { display: none; }
   .hero-layout { grid-template-columns: minmax(0, 650px) 1fr; }
   .insight-card { width: 235px; }
@@ -297,6 +319,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .module-grid { grid-template-columns: repeat(2, 1fr); }
   .product-track { grid-auto-columns: calc((100% - 24px) / 2); }
   .demo-panel { padding: 55px; }
+}
+/* Faixa estreita antes do menu virar hambúrguer (901–980px): comprime a nav
+   para o item "Baixar o app" caber junto com o CTA sem estourar o container. */
+@media (max-width: 980px) {
+  .main-navigation { gap: 11px; font-size: 13px; }
 }
 @media (max-width: 900px) {
   .container { width: min(calc(100% - 36px), var(--container)); }
@@ -311,6 +338,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .main-navigation { position: absolute; top: 74px; right: 18px; left: 18px; display: none; max-height: calc(100dvh - 96px); overflow-y: auto; align-items: stretch; border: 1px solid var(--line); border-radius: 18px; background: rgba(7, 19, 11, 0.98); box-shadow: var(--shadow); padding: 16px; }
   .main-navigation.is-open { display: grid; gap: 2px; }
   .main-navigation > a, .nav-group > button { width: 100%; justify-content: space-between; border-radius: 10px; padding: 14px; text-align: left; }
+  .main-navigation > a.nav-download { display: flex; justify-content: flex-start; }
   .nav-dropdown { position: static; display: none; width: 100%; visibility: visible; border: 0; box-shadow: none; background: rgba(255, 255, 255, 0.035); opacity: 1; transform: none; }
   .nav-group.is-open .nav-dropdown { display: grid; transform: none; }
   .main-navigation .nav-entrar-mobile {
