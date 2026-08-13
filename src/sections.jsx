@@ -307,7 +307,6 @@ function Footer({ onPlanos, base = "" }) {
         <div className="footer-app">
           <strong>Baixe o app</strong>
           <PlayBadge medium="rodape" />
-          <p>Android, gratuito para começar. Funciona offline no campo e sincroniza ao reconectar.</p>
         </div>
       </div>
       <div className="container footer-bottom">
